@@ -160,3 +160,6 @@ These hold for every file below and are not repeated per row.
 - **`event-trail` and `pdf-link`** came in at 0.1.14 with the hiring rooms
   (see the CHANGELOG): the trail's glyphs are now a prop, so it is no longer
   one app's.
+- **`human-check`, `human-token`, `snap-scroll` and `contact-dock`** came in
+  at 0.1.35 from two apps' own copies (a panel's human check and a website's
+  scroll and contact bar), made generic: no brand, no environment read.
