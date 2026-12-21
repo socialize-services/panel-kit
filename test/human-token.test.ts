@@ -36,6 +36,24 @@ describe("the token box", () => {
     await expect(waiting).resolves.toBe("fresh");
   });
 
+  it("hands a token out once, so two sends never share it", () => {
+    const box = tokenBox();
+    box.put("once");
+    expect(box.take()).toBe("once");
+    expect(box.take()).toBeNull();
+    expect(box.current()).toBeNull();
+    box.put("next");
+    expect(box.take()).toBe("next");
+  });
+
+  it("takes nothing once the token is too old", () => {
+    let now = 1_000;
+    const box = tokenBox(() => now);
+    box.put("old");
+    now += TOKEN_LIFE_MS;
+    expect(box.take()).toBeNull();
+  });
+
   it("gives up after the wait, and a later token still lands", async () => {
     vi.useFakeTimers();
     const box = tokenBox();

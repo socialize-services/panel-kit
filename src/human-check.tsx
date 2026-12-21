@@ -43,9 +43,11 @@ declare global {
 }
 
 /**
- * Holds the newest token for a page that sends it by hand. `fresh()` gives a
- * young token, or asks the widget for a new one and waits up to 15 seconds;
- * null when the check is off (no site key) or none came.
+ * Holds the newest token for a page that sends it by hand. `fresh()` hands out
+ * a young token once and asks the widget for the next one straight away, or,
+ * with none held, asks and waits up to 15 seconds; null when the check is off
+ * (no site key) or none came. A token is good for one check, so two sends
+ * never carry the same one.
  */
 export function useHumanToken(siteKey?: string | null) {
   const box = useRef(tokenBox());
@@ -54,8 +56,11 @@ export function useHumanToken(siteKey?: string | null) {
   const renew = useCallback(() => setResetKey((n) => n + 1), []);
   const fresh = useCallback(async (): Promise<string | null> => {
     if (!siteKey) return null;
-    const held = box.current.current();
-    if (held) return held;
+    const held = box.current.take();
+    if (held) {
+      renew();
+      return held;
+    }
     const next = box.current.next(15_000);
     renew();
     return next;

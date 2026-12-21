@@ -23,6 +23,8 @@ export type TokenBox = {
   put(token: string | null): void;
   /** The newest token while it is still young enough to send, else null. */
   current(): string | null;
+  /** Hand out the newest young token and forget it: a token is good for one check. */
+  take(): string | null;
   /** Wait up to `waitMs` for the next token; null if none comes. */
   next(waitMs: number): Promise<string | null>;
 };
@@ -41,6 +43,11 @@ export function tokenBox(now: () => number = Date.now): TokenBox {
     current() {
       if (!held || now() - held.at >= TOKEN_LIFE_MS) return null;
       return held.token;
+    },
+    take() {
+      const token = held && now() - held.at < TOKEN_LIFE_MS ? held.token : null;
+      held = null;
+      return token;
     },
     next(waitMs) {
       return new Promise((resolve) => {

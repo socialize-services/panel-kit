@@ -69,9 +69,10 @@ recipes (the provider, doors, hiring, phone, calendar) are in the root
 - `human-check` (client) and `human-token` (server-safe): the human check on a
   public form. `HumanCheck` renders Cloudflare Turnstile explicitly (flexible
   width, `action` named per form, `refresh-expired` auto) and passes each token
-  up; `useHumanToken(siteKey)` keeps the newest one and `fresh()` hands the
-  submit an unused token, waiting up to 15 seconds for a new one and renewing
-  the widget after each use, since Cloudflare means a token for one validation.
+  up; `useHumanToken(siteKey)` keeps the newest one and `fresh()` takes the
+  held token out of the box (`take`), so no token is handed out twice, and
+  renews the widget for the next one; with none held it waits up to 15
+  seconds, since Cloudflare means a token for one validation.
   `tokenBox` drops a token after `TOKEN_LIFE_MS` (4.5 minutes; Cloudflare's
   life is 300 seconds). Without a site key both render nothing and `fresh()`
   gives null, so a dev machine signs in without one. The server checks the token
@@ -210,7 +211,8 @@ For an app's public website, not its panel.
   round icon links (`DockItem`: `href`, `label`, `icon`, `primary` for the
   one lit in the rail accent, `external`, `gapBefore` for a divider), an
   optional `start` line shown from 768px and an `end` slot. It uses the
-  `rail` tokens, so it follows the app's brand.
+  `rail` tokens, so it follows the app's brand. A press shrinks the icon only
+  under `motion-safe`; the hover colour changes at once, never animated.
 
 ## Calendar
 

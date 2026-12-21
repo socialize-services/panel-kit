@@ -61,7 +61,7 @@ export function ContactDock({
                 className={cn(
                   "relative grid size-8 place-items-center rounded-full min-[25rem]:size-9 [&_svg]:size-[1.125rem] [&_svg]:shrink-0",
                   "outline-none focus-visible:ring-2 focus-visible:ring-on-rail/70",
-                  "transition-[scale,background-color] duration-150 ease-out motion-safe:active:scale-[0.92]",
+                  "motion-safe:transition-[scale] duration-150 ease-out motion-safe:active:scale-[0.92]",
                   "pointer-coarse:after:absolute pointer-coarse:after:-inset-1 pointer-coarse:after:content-['']",
                   item.primary ? "bg-rail-accent text-brand-ink fine:hover:bg-on-rail" : "fine:hover:bg-on-rail/15",
                 )}
