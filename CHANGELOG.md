@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.35 — 21 Dec 2026
+
+- `human-check` (client): `HumanCheck`, Cloudflare Turnstile's widget rendered explicitly through `next/script`, and `useHumanToken(siteKey)`, which keeps the newest token for a form and hands the submit a fresh one (`fresh()`), then renews the widget, because a token is meant for one validation. The server half is `verifyHuman` in `@socialize/team-kit/human` (3.3.0).
+- `human-token` (server-safe): `TURNSTILE_SCRIPT`, `TOKEN_LIFE_MS` (4.5 minutes, under the token's 300 seconds), `isTurnstileAction` and `tokenBox`, the holder the hook is built on.
+- `snap-scroll` (client): `SnapScroll` moves a public page one full screen per wheel turn on a computer with a mouse; phones keep CSS scroll snap. `snapTarget` is its pure step.
+- `contact-dock` (server-safe): `ContactDock`, a website's glass bar at the foot of the screen with call, WhatsApp, map and similar links the app hands in.
+
 ## 0.1.34 — 9 Dec 2026
 
 - Dev and fixture dependencies brought up to date (Next.js 16.5.1, team-kit v3.1.0, React 19.3.1); no change to what an app imports.

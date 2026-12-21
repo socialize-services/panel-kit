@@ -66,6 +66,17 @@ recipes (the provider, doors, hiring, phone, calendar) are in the root
   `twoStepOf`, `verifiedFactor`, `readCode`, `twoStepDoor`. It takes any client
   with Supabase Auth's `mfa` calls, so the kit needs no Supabase package.
 - `password-input` (client): a password box with its own show/hide eye.
+- `human-check` (client) and `human-token` (server-safe): the human check on a
+  public form. `HumanCheck` renders Cloudflare Turnstile explicitly (flexible
+  width, `action` named per form, `refresh-expired` auto) and passes each token
+  up; `useHumanToken(siteKey)` keeps the newest one and `fresh()` hands the
+  submit an unused token, waiting up to 15 seconds for a new one and renewing
+  the widget after each use, since Cloudflare means a token for one validation.
+  `tokenBox` drops a token after `TOKEN_LIFE_MS` (4.5 minutes; Cloudflare's
+  life is 300 seconds). Without a site key both render nothing and `fresh()`
+  gives null, so a dev machine signs in without one. The server checks the token
+  with `verifyHuman` from `@socialize/team-kit/human`; the app's CSP allows
+  `challenges.cloudflare.com` for script and frame.
 
 ## Lists
 
@@ -171,6 +182,35 @@ recipes (the provider, doors, hiring, phone, calendar) are in the root
 - `reply-writer` (client): a reply to someone who wrote in, ready before it is
   sent: pick one of the panel's ready replies, change it, open WhatsApp or the
   email app with it typed, or copy it. Nothing is sent from the panel.
+
+## Website pieces
+
+For an app's public website, not its panel.
+- `snap-scroll` (client): `SnapScroll` turns one mouse-wheel move into one full
+  screen on a computer with a fine pointer; it leaves pinch zoom, sideways moves,
+  dialogs and menus (`skip`) and sideways sliders that can still move
+  (`sideways`) alone, holds the next move for `lockMs` (700) and jumps without
+  a glide under reduced motion. Phones keep CSS scroll snap. `snapTarget` is
+  the pure step. The page CSS stays the app's:
+
+  ```css
+  :root { --bar-h: 3.25rem; --dock-h: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+  @media (min-width: 768px) { :root { --bar-h: 3.5rem; } }
+  html:has(.snap-page) { scroll-snap-type: y proximity; }
+  @media (pointer: coarse) and (min-height: 520px) {
+    html:has(.snap-page) { scroll-snap-type: y mandatory; }
+  }
+  .snap-section { min-height: 100svh; padding-top: var(--header-h);
+    padding-bottom: var(--dock-h); scroll-snap-align: start; }
+  @media (pointer: coarse) { .snap-section { scroll-snap-stop: always; } }
+  main:not(:has(.snap-page)) { padding-bottom: var(--dock-h); }
+  ```
+- `contact-dock` (server-safe): `ContactDock`, the glass bar fixed to the
+  foot of the screen (3.25rem, 3.5rem from 768px, plus the phone's safe area):
+  round icon links (`DockItem`: `href`, `label`, `icon`, `primary` for the
+  one lit in the rail accent, `external`, `gapBefore` for a divider), an
+  optional `start` line shown from 768px and an `end` slot. It uses the
+  `rail` tokens, so it follows the app's brand.
 
 ## Calendar
 

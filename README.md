@@ -470,7 +470,8 @@ clash, a drive that doesn't fit and someone booked while away.
 |---|---|
 | **Phone** | `phone-bar`, `install-tip`, `use-drag`, `use-swipe-turn`, `gesture`, `device`, `contact`, `contact-doors`, `brand-glyphs`, `file-button`, `pill-tabs`, `initials` |
 | **Shell** | `shell`, `panel-provider`, `nav`, `page-header-context` (PageMeta), `back-door`, `nav-memory`, `collapse-button`, `new-record-button`, `header-control`, `header-fold`, `notification-bell`, `lights-toggle`, `use-panel-pathname`, `number-wheel-guard`, `rows-calibrator`, `refresh-if-stale`, `grain` |
-| **Doors** | `door-page`, `door-forms`, `door-server`, `staff-door`, `two-step`, `password-input`, `socialize-mark` |
+| **Doors** | `door-page`, `door-forms`, `door-server`, `staff-door`, `two-step`, `password-input`, `human-check`, `human-token`, `socialize-mark` |
+| **Website** | `snap-scroll`, `contact-dock` |
 | **Lists** | `data-table`, `click-row`, `stage-tabs`, `list-config`, `list-controls` (search, filter, sort, the chips), `filter-drawer`, `list-options-context`, `page-size`, `page-size-server`, `link-row`, `row-actions`, `row-menu`, `check-list`, `decision-bar` |
 | **Records** | `drawer`, `drawer-header`, `drawer-tabs`, `record`, `record-fields` (Section), `record-form`, `record-editing`, `record-route`, `stage-walk`, `unsaved-guard`, `delete-button`, `save-button`, `use-action-success`, `foot-log`, `event-trail`, `pdf-link`, `reply-writer` |
 | **Calendar** | `calendar` (the room), `calendar-grid`, `calendar-month`, `calendar-list`, `calendar-side`, `calendar-context`, `meeting-drawer`, `phone-feed`, and pure: `calendar-time`, `calendar-layout`, `calendar-repeat`, `calendar-views`, `calendar-words`, `calendar-ics`, `due`; the look in `calendar.css` |

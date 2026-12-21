@@ -29,8 +29,8 @@ drifted.
 - **`source-present` is listed among the rules.** The checker raises it as a
   finding but it is not in the rule list, so `rules: { "source-present": … }`
   throws "no rule". Open question: say so in the README or make it switchable.
-- **The README's module table is behind.** Its "What's in it" table names 126 of
-  the 138 modules; `check-list`, `click-row`, `door-server`, `interview-card`,
+- **The README's module table is behind.** Its "What's in it" table names 130 of
+  the 142 modules; `check-list`, `click-row`, `door-server`, `interview-card`,
   `interview-columns`, `notification-bell`, `photo-list`, `reorder-list`,
   `reply-writer`, `socialize-mark`, `translate` and `two-step` are missing. A
   branch carries a commit titled to list every shipped module (below). The table
